@@ -1,0 +1,66 @@
+# MCPackHub 設定
+# 缺少的項目會在啟動與 /mph reload 時自動補上，原本的值會保留。
+config-version: 1
+
+# 聊天室訊息前綴
+prefix: "&8[&bMCPackHub&8] &r"
+
+# ───────── 合併 ─────────
+# 來源：
+#   1. 有支援 MCPackHub 的插件（CustomDisc、ItemSkin、VaultBank）自動提交
+#   2. 手動放的包：plugins/MCPackHub/packs/java/ 與 packs/bedrock/
+#      .zip（基岩版也可以用 .mcpack）或解壓後的資料夾都可以；其他資料夾當作分類，例如 packs/java/ui/
+# Java 版與基岩版分開合併，MCPackHub 不會把 Java 版轉成基岩版。
+merge:
+  # 開機時最多等幾秒讓所有插件提交材質包，超過就先用已經提交的合併
+  startup-max-wait-seconds: 120
+  # 開機之後有插件更新材質包時，等幾秒再合併；這段時間內的其他變動會一起處理
+  delay-seconds: 60
+  # 同一個檔案有不同內容時誰優先：越前面越優先
+  #   manual 代表手動放的包，其他填插件名稱（例如 ItemSkin）；沒列到的排在後面，依名稱排序
+  priority:
+    - manual
+  # 單一來源包解壓後的大小上限（MB），超過時略過並在後台警告
+  max-source-mb: 256
+  # 合併有衝突時，在後台列出幾個檔案（其餘只顯示數量）
+  log-conflicts: 10
+
+# ───────── Java 版 ─────────
+# 玩家拒絕下載時是否踢出，依 server.properties 的 require-resource-pack 決定
+java:
+  enabled: true
+  # 玩家登入後幾 tick 發送（20 tick = 1 秒）
+  join-delay-ticks: 20
+  # 合併包有變動時，自動重新發送給線上玩家（玩家畫面會短暫重新載入材質）
+  resend-on-update: true
+  # 重新發送時一次送幾位玩家、每批間隔幾 tick（避免大家同時下載）
+  resend-batch: 4
+  resend-interval-ticks: 20
+  # 下載失敗時最多重試幾次
+  max-retries: 3
+
+# ───────── 基岩版 ─────────
+bedrock:
+  # 有裝 Geyser 時合併基岩版的包，基岩版玩家登入時送出
+  # 基岩版只在登入時下載材質包，合併包更新後要重新登入才會套用
+  enabled: true
+
+# ───────── 下載來源 ─────────
+host:
+  # 有裝 HttpHub 時由它提供下載（所有插件共用 HttpHub 的端口，下面 self 的設定不使用）
+  use-httphub: true
+  # 沒有 HttpHub 時，MCPackHub 自己開 HTTP 伺服器提供下載
+  self:
+    # 綁定的位址與端口（不要和其他插件用同一個端口）
+    host: 0.0.0.0
+    port: 52015
+    # 玩家下載的網址
+    #   auto：用玩家連線時輸入的位址（網域或 IP）加上上面的 port
+    #   使用 BungeeCord／Velocity 等代理，或下載走不同網域時，填完整網址，例如 "http://example.com:52015"
+    public-url: "auto"
+
+update-checker:
+  # 啟動時在後台檢查 GitHub 上的新版本
+  check-on-startup: true
+  # 有新版本時，擁有 mcpackhub.version 權限的人登入 3 秒後收到提醒
+  notify-on-join: true

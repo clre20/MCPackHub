@@ -1,0 +1,49 @@
+name: MCPackHub
+version: '${project.version}'
+main: clre20.mCPackHub.MCPackHub
+api-version: '26.3'
+load: POSTWORLD
+authors: [ Clre20 ]
+description: 把各插件與手動放的材質包合併成一份，Java 版與基岩版分開發送
+website: https://github.com/clre20/MCPackHub
+softdepend: [ HttpHub, Geyser-Spigot ]
+
+commands:
+  mcpackhub:
+    description: MCPackHub 主指令
+    usage: /<command> [help|status|merge|resend|reload|version]
+    aliases: [ packhub, mph ]
+
+permissions:
+  mcpackhub.help:
+    description: 查看指令說明
+    default: true
+  mcpackhub.resend:
+    description: 重新接收合併後的材質包
+    default: true
+  mcpackhub.resend.others:
+    description: 重新發送材質包給其他玩家或所有人
+    default: op
+  mcpackhub.status:
+    description: 查看合併狀態、各插件提交的材質包與下載來源
+    default: op
+  mcpackhub.merge:
+    description: 立刻重新合併（不等延遲時間）
+    default: op
+  mcpackhub.reload:
+    description: 重新載入設定、訊息與手動材質包，並重新合併
+    default: op
+  mcpackhub.version:
+    description: 查看版本並檢查更新，有新版時登入會收到提醒
+    default: op
+  mcpackhub.*:
+    description: 所有 MCPackHub 權限
+    default: op
+    children:
+      mcpackhub.help: true
+      mcpackhub.resend: true
+      mcpackhub.resend.others: true
+      mcpackhub.status: true
+      mcpackhub.merge: true
+      mcpackhub.reload: true
+      mcpackhub.version: true

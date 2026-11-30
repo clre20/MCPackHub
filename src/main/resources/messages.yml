@@ -1,0 +1,140 @@
+# MCPackHub 訊息
+# 缺少的項目會在啟動與 /mph reload 時自動補上，原本的值會保留。
+# 顏色碼用 &（例如 &a、&#RRGGBB），{名稱} 會換成對應的值。
+
+command:
+  unknown: "&c未知的指令，輸入 &f/{label} help &c查看說明"
+  no-permission: "&c你沒有權限使用這個指令"
+  usage-resend: "&e用法：&f/{label} resend <玩家|all>"
+  player-not-found: "&c找不到線上玩家 &f{player}"
+
+help:
+  header: "&8&m        &r &bMCPackHub &7v{version} &8&m        "
+  line: "&b/{label} {sub} &8- &7{desc}"
+  help: "顯示這個說明"
+  status: "查看合併狀態、各插件提交的材質包與下載來源"
+  merge: "立刻重新合併（不等延遲時間）"
+  resend: "重新接收材質包；管理員可指定玩家或 all"
+  reload: "重新載入設定、訊息與手動材質包，並重新合併"
+  version: "查看版本並檢查更新"
+
+status:
+  header: "&8&m        &r &bMCPackHub 狀態 &8&m        "
+  state: "&7狀態：&f{state}"
+  state-waiting: "&e開機等待中（還沒提交：{plugins}）"
+  state-merging: "&e合併中…"
+  state-pending: "&e{seconds} 秒後合併"
+  state-idle: "&a已是最新"
+  host: "&7下載來源：&f{host} &7（運作中：{running}&7）"
+  host-httphub: "HttpHub"
+  host-self: "內建 HTTP 伺服器"
+  geyser: "&7Geyser：{geyser}"
+  required: "&7強制下載（server.properties）：{required}"
+  answer-yes: "&a是"
+  answer-no: "&c否"
+  java: "&7Java 版合併包：&f{pack}"
+  bedrock: "&7基岩版合併包：&f{pack}"
+  none: "&8（無）"
+  pack-line: "{sources} 個來源、{files} 個檔案、{size}、{hash}"
+  pack-short: "{sources} 個來源、{files} 個檔案、{hash}"
+  conflicts: "&e上次合併有 {count} 個檔案衝突，詳細內容在後台"
+  plugins: "&7插件提交（{count}）："
+  plugin-line: "  &f{plugin} &8- &7Java {java}、基岩版 {bedrock}、{merged}"
+  merged: "&a已合併"
+  not-merged: "&e等待合併"
+  manual: "&7手動包：&fJava {java}&7；&f基岩版 {bedrock}"
+  self: "&7你的材質包：&f{status}"
+
+player-status:
+  none: "尚未發送"
+  pending: "已發送，等待回應"
+  accepted: "已接受，下載中"
+  downloaded: "已下載，載入中"
+  loaded: "&a已載入"
+  declined: "&c已拒絕"
+  failed: "&c下載或載入失敗"
+  discarded: "&7已被移除"
+
+merge:
+  started: "&a開始合併，完成後會自動發送給線上玩家"
+
+reload:
+  done: "&a已重新載入設定與訊息，正在重新讀取手動材質包並合併"
+
+resend:
+  sent: "&a已發送材質包給 &f{player}"
+  cooldown: "&c請等 {seconds} 秒後再重新接收"
+  all: "&a已重新發送材質包給 &f{count} &a位玩家"
+  not-ready: "&e目前還沒有合併好的材質包"
+  bedrock: "&e{player} 是基岩版玩家，材質包會在登入時送出"
+  no-url: "&c取不到下載網址，請檢查 HttpHub 或 host.self 的設定"
+
+pack:
+  # 玩家下載時看到的提示
+  prompt: "&e這個伺服器使用自訂材質包（音樂、物品外觀等）"
+  # server.properties 的 require-resource-pack=true 時，拒絕下載會被踢出
+  kick: "&c必須接受伺服器材質包才能進入伺服器"
+  declined: "&e你拒絕了伺服器材質包，部分物品與聲音會無法正常顯示。輸入 &f/mph resend &e可以重新接收"
+  failed: "&c材質包下載失敗，請稍後輸入 &f/mph resend &c重試"
+  # 合併後的 Java 版材質包說明（材質包選單裡看得到）
+  java-description: "&b伺服器材質包 &7(MCPackHub)"
+  # 合併後的基岩版材質包名稱與說明
+  bedrock-name: "伺服器材質包"
+  bedrock-description: "MCPackHub"
+
+# 材質包讀取失敗的原因
+reason:
+  too-large: "解壓後超過 merge.max-source-mb 的上限"
+  too-many-files: "檔案數量太多"
+  bad-zip: "不是正確的 zip 檔"
+  not-a-file: "不是一般檔案"
+  no-marker: "找不到 pack.mcmeta（Java 版）或 manifest.json（基岩版）"
+  unreadable: "無法讀取"
+
+version:
+  current: "&fMCPackHub &7版本 &e{version}"
+  checking: "&7正在檢查更新…"
+  failed: "&7檢查更新失敗：{reason}"
+  newer: "&a有新版本 &e{latest}&a（目前 {current}）！下載：&f{url}"
+  latest: "&a目前已是最新版本"
+  dev: "&e目前版本比 GitHub 新（開發版）"
+  join-notify: "&e[MCPackHub] 有新版本 &f{latest}&e（目前 {current}），下載：&f{url}"
+  reason-no-release: "目前還沒有發佈版本"
+  reason-http: "GitHub 回應 {code}"
+  reason-no-tag: "讀不到版本號"
+  reason-offline: "無法連線到 GitHub"
+
+# 後台訊息
+console:
+  config-filled: "config.yml 已自動補上 {count} 個缺少的項目"
+  messages-filled: "messages.yml 已自動補上 {count} 個缺少的項目"
+  manual-loaded: "已讀取手動材質包：Java 版 {java} 個、基岩版 {bedrock} 個"
+  manual-skipped: "略過手動材質包 {file}：{reason}"
+  folder-failed: "無法建立資料夾 {path}"
+  startup-timeout: "等了 {seconds} 秒還有插件沒提交材質包（{plugins}），先用已經提交的合併"
+  merge-scheduled: "有材質包變動，{seconds} 秒後合併"
+  merge-failed: "合併失敗：{reason}"
+  merged: "合併完成 - Java 版：{java}；基岩版：{bedrock}"
+  source-skipped: "略過 {source} 的材質包：{reason}"
+  source-no-marker: "略過 {source} 的材質包：找不到 {file}"
+  conflicts: "合併時有 {count} 個檔案在不同來源內容不同，保留優先的那份（優先順序在 config 的 merge.priority）"
+  conflict-line: "  {path}：使用 {winner}，捨棄 {loser}"
+  host-httphub: "使用 HttpHub 提供材質包下載"
+  host-self: "內建 HTTP 伺服器已啟動：{host}:{port}，下載網址 {url}"
+  host-self-failed: "內建 HTTP 伺服器無法使用端口 {port}：{reason}（請改 config 的 host.self.port）"
+  host-not-running: "HttpHub 的 HTTP 伺服器沒有在運作，玩家會下載不到材質包"
+  httphub-lost: "HttpHub 已停用，改用內建 HTTP 伺服器"
+  url-auto: "玩家連線時輸入的位址"
+  no-url: "取不到 {player} 的下載網址（auto 模式需要玩家用網域或 IP 連線；也可以在 config 的 host.self.public-url 填完整網址）"
+  no-url-httphub: "取不到 {player} 的下載網址，請檢查 HttpHub 的 public-url 設定"
+  pack-retry: "{player} 的材質包{status}，稍後重送（第 {count}/{max} 次）"
+  pack-gave-up: "{player} 的材質包{status}，已放棄重送。下載網址：{url}"
+  geyser-connected: "已連接 Geyser，基岩版玩家登入時會收到合併後的材質包"
+  geyser-failed: "無法連接 Geyser：{reason}"
+  bedrock-updated: "基岩版合併包已更新，基岩版玩家重新登入後套用"
+  bedrock-send-failed: "送出基岩版材質包失敗：{reason}"
+  bedrock-load-failed: "讀取基岩版合併包失敗：{reason}"
+  update-newer: "有新版本 {latest}（目前 {current}）：{url}"
+  update-latest: "目前已是最新版本"
+  update-dev: "目前版本比 GitHub 新（開發版）"
+  update-failed: "檢查更新失敗：{reason}"

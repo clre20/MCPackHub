@@ -124,6 +124,7 @@ console:
   host-self-failed: "內建 HTTP 伺服器無法使用端口 {port}：{reason}（請改 config 的 host.self.port）"
   host-not-running: "HttpHub 的 HTTP 伺服器沒有在運作，玩家會下載不到材質包"
   httphub-lost: "HttpHub 已停用，改用內建 HTTP 伺服器"
+  host-httphub-missing: "設定為使用 HttpHub（use-httphub: true），但 HttpHub 沒有啟用，改用內建 HTTP 伺服器（port {port}）。請確認這個埠有對外開放，否則玩家下載不到材質包"
   url-auto: "玩家連線時輸入的位址"
   no-url: "取不到 {player} 的下載網址（auto 模式需要玩家用網域或 IP 連線；也可以在 config 的 host.self.public-url 填完整網址）"
   no-url-httphub: "取不到 {player} 的下載網址，請檢查 HttpHub 的 public-url 設定"

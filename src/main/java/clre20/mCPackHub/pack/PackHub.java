@@ -618,6 +618,10 @@ public final class PackHub implements PackHubService, Listener {
         if (next == null) {
             String bind = plugin.config().selfHost();
             int port = plugin.config().selfPort();
+            if (plugin.config().useHttpHub()) {
+                // 設定要用 HttpHub 卻沒有可用的 HttpHub：改開自己的埠，但這個埠多半沒有對外開放，要讓管理員看到
+                plugin.getLogger().warning(plugin.messages().console("host-httphub-missing", "port", port));
+            }
             try {
                 next = new SelfHost(bind, port, plugin.config().selfPublicUrl());
                 String url = plugin.config().selfPublicUrl();

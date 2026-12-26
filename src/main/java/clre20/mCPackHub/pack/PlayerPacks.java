@@ -191,8 +191,11 @@ public final class PlayerPacks implements Listener {
             case DISCARDED -> state.status = Status.DISCARDED;
             case DECLINED -> {
                 state.status = Status.DECLINED;
-                // 依伺服器設定：server.properties 的 require-resource-pack
-                if (Bukkit.getServer().isResourcePackRequired()) {
+                // Geyser 替基岩版玩家自動拒絕 Java 材質包；基岩版材質包另外送，不提示也不踢
+                // 其他玩家依伺服器設定：server.properties 的 require-resource-pack
+                if (hub.isBedrock(player)) {
+                    plugin.getLogger().fine("Bedrock player declined Java pack: " + player.getName());
+                } else if (Bukkit.getServer().isResourcePackRequired()) {
                     player.kick(plugin.messages().component("pack.kick"));
                 } else {
                     plugin.messages().send(player, "pack.declined");

@@ -6,7 +6,7 @@ load: POSTWORLD
 authors: [ Clre20 ]
 description: 把各插件與手動放的材質包合併成一份，Java 版與基岩版分開發送
 website: https://github.com/clre20/MCPackHub
-softdepend: [ HttpHub, Geyser-Spigot ]
+softdepend: [ HttpHub, Geyser-Spigot, floodgate ]
 
 commands:
   mcpackhub:

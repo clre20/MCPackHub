@@ -24,6 +24,7 @@ MCPackHub 是 Paper 26.3 的材質包合併插件。把各插件產生的材質�
 - **發送**：
   * Java 版玩家登入時自動送出；合併包更新後分批重新發送給線上玩家
   * 拒絕下載是否踢出，依 `server.properties` 的 `require-resource-pack` 決定
+  * 基岩版玩家（本機 Geyser 或 Floodgate 認得的玩家）不送 Java 材質包，Geyser 代為拒絕時也不提示、不踢出
   * 下載失敗自動重試
 - **安全與效能**：
   * 解壓、合併、寫檔都在背景執行，主執行緒只做狀態切換
@@ -36,7 +37,7 @@ MCPackHub 是 Paper 26.3 的材質包合併插件。把各插件產生的材質�
 ## 需求
 
 - Paper 26.3 以上（Java 25）
-- 選用：[HttpHub](https://github.com/clre20/HttpHub)（提供下載）、Geyser-Spigot（基岩版）
+- 選用：[HttpHub](https://github.com/clre20/HttpHub)（提供下載）、Geyser-Spigot（基岩版）、Floodgate（辨認從其他 Geyser 連進來的基岩版玩家）
 
 ## 指令與權限
 
@@ -137,6 +138,7 @@ MCPackHub is a resource pack merger for Paper 26.3. It merges the packs generate
 - **Delivery**:
   * Java players receive the pack on join; after an update it is re-sent to online players in batches
   * Whether declining kicks the player follows `require-resource-pack` in `server.properties`
+  * Bedrock players (on the local Geyser or known to Floodgate) never get the Java pack, and are not warned or kicked when Geyser declines it for them
   * Failed downloads are retried automatically
 - **Safe & light**:
   * Unzipping, merging and writing files all run off the main thread; the main thread only switches state
@@ -149,7 +151,7 @@ MCPackHub is a resource pack merger for Paper 26.3. It merges the packs generate
 ## Requirements
 
 - Paper 26.3+ (Java 25)
-- Optional: [HttpHub](https://github.com/clre20/HttpHub) (downloads), Geyser-Spigot (Bedrock)
+- Optional: [HttpHub](https://github.com/clre20/HttpHub) (downloads), Geyser-Spigot (Bedrock), Floodgate (detects Bedrock players coming through another Geyser)
 
 ## Commands & Permissions
 

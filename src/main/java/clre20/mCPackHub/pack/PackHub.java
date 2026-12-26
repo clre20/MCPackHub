@@ -688,8 +688,26 @@ public final class PackHub implements PackHubService, Listener {
         return geyser != null;
     }
 
+    /**
+     * 基岩版玩家：本機 Geyser 的連線，或 Floodgate 認得的玩家（例如從另一台 Geyser 連進來，本機 Geyser 查不到）。
+     * 這些玩家的 Java 材質包會被 Geyser 自動拒絕，不送也不提示。
+     */
     boolean isBedrock(Player player) {
-        return geyser != null && geyser.isBedrock(player.getUniqueId());
+        UUID id = player.getUniqueId();
+        return (geyser != null && geyser.isBedrock(id)) || floodgatePlayer(id);
+    }
+
+    private static boolean floodgatePlayer(UUID id) {
+        if (Bukkit.getPluginManager().getPlugin("floodgate") == null) {
+            return false;
+        }
+        try {
+            Class<?> api = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
+            Object instance = api.getMethod("getInstance").invoke(null);
+            return (boolean) api.getMethod("isFloodgatePlayer", UUID.class).invoke(instance, id);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
